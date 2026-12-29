@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker (₹)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Expense Tracker</h1>
+        <p>Track daily spending in INR (₹) — saved automatically in your browser.</p>
+      </div>
+      <div class="budget-control">
+        <label for="monthlyBudget">Monthly Budget (₹)</label>
+        <input type="number" id="monthlyBudget" min="0" step="500" value="25000" />
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <div class="card">
+        <div class="metric-label">Total Spent</div>
+        <div class="metric-value" id="totalSpent">₹0.00</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Transactions</div>
+        <div class="metric-value" id="txCount">0</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Top Category</div>
+        <div class="metric-value" id="topCategory">—</div>
+      </div>
+      <div class="card">
+        <div class="metric-label">Budget Remaining</div>
+        <div class="metric-value" id="budgetRemaining">₹10000 </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="budgetProgress"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Add Expense Form -->
+      <aside class="card">
+        <h2>Add Expense</h2>
+        <form id="expenseForm">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="Food & Dining">Food & Dining</option>
+              <option value="Groceries">Groceries</option>
+              <option value="Transport & Fuel">Transport & Fuel</option>
+              <option value="Bills & Utilities">Bills & Utilities</option>
+              <option value="Rent & Housing">Rent & Housing</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Health">Health</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="description">Description</label>
+            <input type="text" id="description" placeholder="e.g., Swiggy lunch, Metro recharge" />
+          </div>
+          <div class="form-group">
+            <label for="paymentMode">Payment Mode</label>
+            <select id="paymentMode" required>
+              <option value="UPI">UPI</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Cash">Cash</option>
+              <option value="Net Banking">Net Banking</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <input type="number" id="amount" min="0.01" step="0.01" placeholder="0.00" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Add Expense</button>
+        </form>
+      </aside>
+
+      <!-- Right Column: Breakdown & Transactions -->
+      <main class="main-content">
+        <section class="card">
+          <h2>Spending by Category</h2>
+          <div id="categoryBreakdown" class="cat-list">
+            <div class="empty">Add an expense to see the breakdown.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="toolbar">
+            <h2>Transactions</h2>
+            <div class="filters">
+              <input type="month" id="filterMonth" title="Filter by month" />
+              <select id="filterCategory">
+                <option value="All">All Categories</option>
+                <option value="Food & Dining">Food & Dining</option>
+                <option value="Groceries">Groceries</option>
+                <option value="Transport & Fuel">Transport & Fuel</option>
+                <option value="Bills & Utilities">Bills & Utilities</option>
+                <option value="Rent & Housing">Rent & Housing</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Subscriptions">Subscriptions</option>
+                <option value="Other">Other</option>
+              </select>
+              <button type="button" id="exportCsv" class="btn btn-outline">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Description</th>
+                  <th>Payment</th>
+                  <th class="amount">Amount</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="transactionBody"></tbody>
+            </table>
+            <div id="emptyState" class="empty">No transactions found.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
